@@ -14,6 +14,8 @@
 
 ## Скачать
 
+Сайт программы: **[zyrvane.github.io/PrintShare](https://zyrvane.github.io/PrintShare/)**
+
 Во вкладке **[Releases](https://github.com/zyrvane/PrintShare/releases/latest)**:
 
 | Файл | Что это |
