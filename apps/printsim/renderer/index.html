@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file:; frame-src file:; object-src file:; style-src 'self' 'unsafe-inline'; font-src 'self'">
+  <title>PrintSim</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="titlebar">
+    <img src="../assets/icon.png" alt="" class="logo">
+    <b>PrintSim</b><span class="sub">эмулятор принтера</span>
+  </header>
+
+  <main class="layout">
+    <!-- the device -->
+    <section class="device-col" id="deviceCol">
+      <div class="device" id="device"></div>
+
+      <div class="panel">
+        <div class="lcd" id="lcd">
+          <div class="lcd-1" id="lcd1">ЗАГРУЗКА…</div>
+          <div class="lcd-2" id="lcd2"></div>
+          <div class="lcd-3" id="lcd3"></div>
+        </div>
+        <div class="leds">
+          <span class="led" id="ledReady"><i></i>Готов</span>
+          <span class="led" id="ledData"><i></i>Данные</span>
+          <span class="led" id="ledAttn"><i></i>Внимание</span>
+        </div>
+        <div class="keys">
+          <button class="key" data-act="power" id="keyPower"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>Питание</button>
+          <button class="key" data-act="cancel"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>Отмена</button>
+          <button class="key" data-act="testPage"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg>Тест</button>
+          <button class="key" data-act="door" id="keyDoor"><svg viewBox="0 0 24 24"><path d="M6 18V10a6 6 0 0 1 12 0v8M4 18h16M10 21h4"/></svg>Крышка</button>
+        </div>
+      </div>
+
+      <div class="supplies">
+        <div class="card">
+          <div class="row-between"><b>Бумага</b><span class="muted" id="paperText">—</span></div>
+          <div class="bar"><i id="paperBar"></i></div>
+          <div class="btns">
+            <button class="btn" data-act="loadPaper">Загрузить</button>
+            <button class="btn ghost" data-act="emptyPaper">Кончилась</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row-between"><b>Тонер</b><span class="muted" id="tonerText">—</span></div>
+          <div class="bar toner"><i id="tonerBar"></i></div>
+          <div class="btns"><button class="btn" data-act="toner">Заменить картридж</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Сбои</h3>
+        <p class="muted">Включите, чтобы увидеть, как Windows и PrintShare реагируют на проблемы принтера.</p>
+        <label class="toggle-row"><span>Замятие бумаги<small>Печать встанет на текущей странице</small></span><input type="checkbox" id="fJam"><i></i></label>
+        <label class="toggle-row"><span>Открыта крышка<small>Новые задания ждут в памяти</small></span><input type="checkbox" id="fDoor"><i></i></label>
+        <label class="toggle-row"><span>Нет тонера<small>Остановка до замены картриджа</small></span><input type="checkbox" id="fToner"><i></i></label>
+      </div>
+
+      <div class="card">
+        <h3>Настройки</h3>
+        <div class="grid2">
+          <label class="field">Порт RAW<input type="number" id="sPort" min="1" max="65535"></label>
+          <label class="field">Скорость, стр/мин<input type="number" id="sPpm" min="1" max="120"></label>
+          <label class="field">Приём, КБ/с (0 — без ограничения)<input type="number" id="sKbps" min="0" max="100000"></label>
+          <label class="field">Лоток, листов<input type="number" id="sCap" min="1" max="5000"></label>
+        </div>
+        <label class="toggle-row"><span>Доступен в сети<small id="lanHint">Другие ПК смогут печатать по IP</small></span><input type="checkbox" id="sLan"><i></i></label>
+        <div class="row-between foot"><span class="muted" id="listenText"></span><span class="muted" id="counterText"></span></div>
+        <button class="btn ghost small" data-act="resetCounter">Сбросить счётчик</button>
+      </div>
+
+      <div class="card" id="winCard">
+        <h3>Принтер Windows</h3>
+        <p class="muted" id="winText">Проверка…</p>
+        <div class="btns" id="winBtns"></div>
+      </div>
+
+      <div class="card about">
+        <h3>О программе</h3>
+        <p><b>PrintSim</b> <span id="appVersion"></span> — эмулятор принтера для проверки печати без настоящего устройства.</p>
+        <p class="muted">Движок принтера на Rust <span id="engineVersion"></span>.</p>
+        <p>Автор: <b>zyrvane</b></p>
+        <p class="muted">Сделано с помощью Claude AI</p>
+        <div class="btns">
+          <button class="btn" id="openGithub">GitHub</button>
+          <button class="btn ghost" id="openLog">Журнал</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- prints -->
+    <section class="jobs-col">
+      <div class="col-head">
+        <h2>Отпечатки <span class="count" id="jobCount">0</span></h2>
+        <div class="btns">
+          <button class="btn" id="openFolder">Папка</button>
+          <button class="btn danger" id="clearJobs">Очистить</button>
+        </div>
+      </div>
+      <div class="jobs" id="jobs"></div>
+    </section>
+
+    <section class="preview-col">
+      <div class="preview card" id="preview">
+        <div class="empty">
+          <svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4"/></svg>
+          <b>Выберите отпечаток</b>
+          <span class="muted">Напечатайте что-нибудь на «PrintSim Virtual Printer» или нажмите «Тест» на панели.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <div class="modal hidden" id="modal"><div class="modal-box"><h3 id="modalTitle"></h3><p id="modalText"></p><div class="btns" id="modalBtns"></div></div></div>
+  <script src="app.js"></script>
+</body>
+</html>

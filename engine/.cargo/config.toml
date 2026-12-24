@@ -1,0 +1,6 @@
+# Cross-compiling for Windows from Linux: x86_64-w64-mingw32 toolchain (apt: gcc-mingw-w64-x86-64).
+# On Windows itself plain `cargo build --release` needs nothing from here.
+[target.x86_64-pc-windows-gnu]
+linker = "x86_64-w64-mingw32-gcc"
+ar = "x86_64-w64-mingw32-ar"
+rustflags = ["-C", "target-feature=+crt-static"]

@@ -1,0 +1,10 @@
+[package]
+name = "ipc"
+description = "JSON-lines протокол между движком и окном Electron"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json.workspace = true

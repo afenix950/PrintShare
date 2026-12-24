@@ -1,0 +1,33 @@
+[package]
+name = "printshare-engine"
+description = "Движок PrintShare: RAW-порты, веб-печать, обнаружение в сети, очередь печати Windows"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "printshare-engine"
+path = "src/main.rs"
+
+[dependencies]
+ipc = { path = "../ipc" }
+serde_json.workspace = true
+tiny_http = "0.12"
+socket2 = { version = "0.5", features = ["all"] }
+if-addrs = "0.13"
+
+[target.'cfg(windows)'.dependencies.windows-sys]
+version = "0.59"
+features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Graphics_Printing",
+  "Win32_Security",
+  "Win32_System_Time",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+]

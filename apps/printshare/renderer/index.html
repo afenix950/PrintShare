@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+  <title>PrintShare</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="15" cy="16" r="10" fill="var(--c)"/>
+        <circle cx="25" cy="16" r="10" fill="var(--m)" style="mix-blend-mode:screen"/>
+        <circle cx="20" cy="25" r="10" fill="var(--y)" style="mix-blend-mode:screen"/>
+      </svg>
+      <span class="brand-name">PrintShare</span>
+    </div>
+
+    <nav id="nav">
+      <button data-view="printers" class="active">
+        <svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M6 17H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z"/></svg>
+        <span>Принтеры</span><em id="navPrinters"></em></button>
+      <button data-view="setup">
+        <svg viewBox="0 0 24 24"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8l1.4 1.4M17.8 6.2l1.4-1.4M12.2 6.2l-1.4-1.4M3 21l9-9"/></svg>
+        <span>Автонастройка</span></button>
+      <button data-view="queue">
+        <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <span>Очередь</span><em id="navQueue"></em></button>
+      <button data-view="network">
+        <svg viewBox="0 0 24 24"><path d="M5 9a7 7 0 0 1 14 0M8 12a4 4 0 0 1 8 0M12 15v6M9 21h6"/></svg>
+        <span>Сеть</span><em id="navNet"></em></button>
+      <button data-view="drivers">
+        <svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4zM4 7v10l8 4 8-4V7M12 11v10"/></svg>
+        <span>Драйверы</span><em id="navDrivers"></em></button>
+      <button data-view="log">
+        <svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9z"/></svg>
+        <span>Журнал</span></button>
+      <button data-view="settings">
+        <svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        <span>Настройки</span></button>
+    </nav>
+
+    <div class="channels" id="channels"></div>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+
+  <main>
+    <header class="titlebar">
+      <h1 id="viewTitle">Принтеры</h1>
+      <span class="titlebar-sub" id="viewSub"></span>
+    </header>
+    <div id="engineBanner" class="banner bad hidden">
+      <div><b>Движок PrintShare не запущен.</b> <span id="engineBannerText"></span></div>
+      <button class="btn" id="engineDiag">Диагностика</button>
+    </div>
+    <div id="adminBanner" class="banner hidden">
+      <div>
+        <b>Программа запущена без прав администратора.</b>
+        Общий доступ, брандмауэр, автозапуск и чужие задания в очереди менять нельзя.
+      </div>
+      <button class="btn ink-y" id="relaunchAdmin">Перезапустить как администратор</button>
+    </div>
+    <div class="views">
+      <section class="view" id="view-printers"></section>
+      <section class="view hidden" id="view-setup"></section>
+      <section class="view hidden" id="view-queue"></section>
+      <section class="view hidden" id="view-drivers"></section>
+      <section class="view hidden" id="view-network"></section>
+      <section class="view hidden" id="view-log"></section>
+      <section class="view hidden" id="view-settings"></section>
+    </div>
+  </main>
+
+  <div id="modalRoot"></div>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

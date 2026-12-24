@@ -1,0 +1,63 @@
+{
+  "name": "printsim",
+  "productName": "PrintSim",
+  "version": "1.1.0",
+  "description": "Эмулятор принтера для Windows: виртуальный принтер с RAW-портом, панель управления, сбои (бумага, тонер, замятие), предпросмотр отпечатков. Движок на Rust",
+  "main": "main.js",
+  "author": "zyrvane",
+  "license": "MIT",
+  "homepage": "https://github.com/zyrvane/PrintShare",
+  "scripts": {
+    "start": "electron .",
+    "engine": "cd ../../engine && cargo build --release -p printsim-engine",
+    "dist": "electron-builder --win dir --x64 && makensis -DSRC=../dist/win-unpacked -DVERSION=1.1.0 installer/printsim.nsi",
+    "test": "node tests/run.js"
+  },
+  "devDependencies": {
+    "electron": "^45.2.2",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "uz.zyrvane.printsim",
+    "productName": "PrintSim",
+    "copyright": "© 2026 zyrvane. Сделано с помощью Claude AI",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "renderer/**",
+      "assets/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "setup",
+        "to": "setup"
+      },
+      {
+        "from": "../../engine/target/x86_64-pc-windows-gnu/release/printsim-engine.exe",
+        "to": "engine/printsim-engine.exe"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "PrintSim",
+      "runAfterFinish": true,
+      "include": "build/installer.nsh",
+      "artifactName": "PrintSim-Setup-${version}.exe",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/installerSidebar.bmp"
+    },
+    "electronLanguages": [
+      "ru",
+      "en-US"
+    ]
+  }
+}

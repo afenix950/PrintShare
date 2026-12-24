@@ -1,0 +1,16 @@
+{
+  "id": "canon-mf3010",
+  "title": "Canon imageCLASS / i-SENSYS MF3010",
+  "vendor": "Canon",
+  "printerDriverName": "Canon MF3010",
+  "version": "20.95 (пакет MFDrivers V3.901)",
+  "printerInf": "x64/Driver/CNLB0KA64.INF",
+  "scannerInf": "x64/Driver/MF40SCN.INF",
+  "setup": "x64/Setup.exe",
+  "hardwareIds": ["USBPRINT\\CanonMF3010EFB9", "CanonMF3010EFB9", "USB\\VID_04A9&PID_2759"],
+  "match": "MF3010",
+  "license": "x64/misc/License.txt",
+  "downloadUrl": "https://asia.canon/en/support/0100367301",
+  "note": "Официальный драйвер Canon. Используется только с этим принтером на компьютерах, подключённых к нему напрямую или по сети (лицензия Canon).",
+  "missingNote": "Лицензия Canon не разрешает распространять драйвер вместе с программой. Скачайте «MF3010 MFDrivers» с сайта Canon, распакуйте архив и установите файл x64\\Driver\\CNLB0KA64.INF кнопкой «Установить из файла .INF». Или положите папку x64 из архива Canon в drivers\\canon-mf3010 рядом с программой — тогда установка будет в один клик."
+}

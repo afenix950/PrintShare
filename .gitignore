@@ -1,0 +1,15 @@
+node_modules/
+dist/
+engine/target/
+*.log
+.DS_Store
+Thumbs.db
+# файлы производителей драйверов распространять нельзя (лицензия) — только driver.json
+apps/printshare/drivers/*/x64/
+apps/printshare/drivers/*/32bit/
+apps/printshare/drivers/**/*.cab
+apps/printshare/drivers/**/*.INF
+apps/printshare/drivers/**/*.inf
+apps/printshare/drivers/**/*.cat
+apps/printshare/drivers/**/*.exe
+apps/printshare/drivers/**/*.dll

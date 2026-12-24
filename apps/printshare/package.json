@@ -1,0 +1,70 @@
+{
+  "name": "printshare",
+  "productName": "PrintShare",
+  "version": "2.0.0",
+  "description": "Общий доступ к принтерам в локальной сети: общий доступ Windows, RAW 9100 без пароля, веб-печать с телефона, очередь, автонастройка. Движок на Rust",
+  "main": "main.js",
+  "author": "zyrvane",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "engine": "cd ../../engine && cargo build --release -p printshare-engine",
+    "dist": "electron-builder --win dir --x64 && makensis -DSRC=../dist/win-unpacked -DVERSION=2.0.0 installer/printshare.nsi",
+    "test": "node tests/run.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "pdf-to-printer": "^5.8.1"
+  },
+  "devDependencies": {
+    "electron": "^45.2.2",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "uz.zyrvane.printshare",
+    "productName": "PrintShare",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "renderer/**",
+      "web/**",
+      "assets/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico",
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "PrintShare",
+      "include": "build/installer.nsh",
+      "runAfterFinish": true,
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/installerSidebar.bmp"
+    },
+    "extraResources": [
+      {
+        "from": "drivers",
+        "to": "drivers"
+      },
+      {
+        "from": "../../engine/target/x86_64-pc-windows-gnu/release/printshare-engine.exe",
+        "to": "engine/printshare-engine.exe"
+      }
+    ],
+    "copyright": "© 2026 zyrvane. Сделано с помощью Claude AI",
+    "asarUnpack": [
+      "node_modules/pdf-to-printer/**"
+    ],
+    "electronLanguages": [
+      "ru",
+      "en-US"
+    ]
+  },
+  "homepage": "https://github.com/zyrvane/PrintShare"
+}
